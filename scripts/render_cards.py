@@ -52,10 +52,10 @@ W = 830  # GitHub's README column; cards are drawn 1:1 at this width
 PROFILE = dict(
     login="lonerry",
     name="Ева Валлисту",
-    role="backend-разработчик на Python",
-    tagline="Backend-разработчик на Python. Проектирую API и сервисы на FastAPI и SQLAlchemy.",
+    role="ML-инженер на Python",
+    tagline="ML-инженер на Python. Строю RAG/LLM-сервисы, NLP-пайплайны и API на FastAPI.",
     status="Открыта к предложениям",
-    chips=["Python", "FastAPI", "PostgreSQL", "Redis", "Celery", "Docker"],
+    chips=["Python", "PyTorch", "Transformers", "RAG & LLM", "NLP", "FastAPI", "PostgreSQL", "Docker"],
 )
 
 # Three tiles; the links themselves live in README.md.
@@ -69,6 +69,10 @@ TILES = [
 
 # One card per entry. `blurb` wins over the GitHub description; the rest comes from data.
 FEATURED = [
+    dict(name="q-leap",
+         blurb="Бизнес-радар для Альфа-Бизнеса (финалист хакатона): гибридный RAG (BM25 + dense), "
+               "LLM-агент с проверкой источников, ранжирование (LTR) и NLP-пайплайн.",
+         tags=["PyTorch", "RAG", "LLM", "LTR", "Natasha", "FastAPI"]),
     dict(name="pii-service",
          blurb="API находит и маскирует персональные данные (ФИО, паспорт, телефон, карты) "
                "до обращения к LLM и восстанавливает значения в ответе.",

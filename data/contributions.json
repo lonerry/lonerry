@@ -1470,6 +1470,16 @@
   },
   "repos": [
     {
+      "name": "q-leap",
+      "description": "Решение финалистов кейса «Новостная аналитика для принятия бизнес-решений» | «Альфа-Будущее Хакатон»",
+      "url": "https://github.com/Quantum-Leap-Team/q-leap",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-01T16:07:50Z",
+      "language": "Python",
+      "languageColor": "#3572A5"
+    },
+    {
       "name": "lonerry",
       "description": "My personal repository",
       "url": "https://github.com/lonerry/lonerry",

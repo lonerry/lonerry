@@ -37,11 +37,16 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
       }
     }
   }
+  extra_qleap: repository(owner: "Quantum-Leap-Team", name: "q-leap") {
+    name description url stargazerCount forkCount pushedAt
+    primaryLanguage { name color }
+  }
 }'
 
 JQ='
 .data.user as $u
 | [$u.contributionsCollection.contributionCalendar.weeks[].contributionDays[]] as $d
+| ([$u.repositories.nodes[], (.data.extra_qleap // empty)]) as $repos
 | {
     login: $login,
     from: $d[0].date,
@@ -49,7 +54,7 @@ JQ='
     total: $u.contributionsCollection.contributionCalendar.totalContributions,
     days: [$d[] | {date, count: .contributionCount}],
     profile: {public_repos: $u.repositories.totalCount},
-    repos: [$u.repositories.nodes[] | {
+    repos: [$repos[] | {
       name, description, url,
       stars: .stargazerCount, forks: .forkCount, pushedAt,
       language: (.primaryLanguage.name // null),

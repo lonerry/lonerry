@@ -10,7 +10,7 @@
 -->
 
 <p align="center">
-  <img src="cards/hero.svg" width="100%" alt="Ева Валлисту — backend-разработчик на Python. Проектирую API и сервисы на FastAPI и SQLAlchemy. Открыта к предложениям.">
+  <img src="cards/hero.svg" width="100%" alt="Ева Валлисту — ML-инженер на Python. Строю RAG/LLM-сервисы, NLP-пайплайны и API на FastAPI. Открыта к предложениям.">
 </p>
 
 <p align="center">
@@ -21,6 +21,10 @@
 
 <p align="center">
   <img src="cards/activity.svg" width="100%" alt="Вклады по месяцам за последние 12 месяцев, текущая серия, число активных дней и самый активный день">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Quantum-Leap-Team/q-leap"><img src="cards/repo-q-leap.svg" width="100%" alt="q-leap: Бизнес-радар для Альфа-Бизнеса (финалист «Альфа-Будущее Хакатон»): гибридный RAG (BM25 + dense), LLM-агент с проверкой источников, ранжирование (LTR) и NLP-пайплайн. PyTorch, RAG, LLM, LTR, Natasha, FastAPI."></a>
 </p>
 
 <p align="center">
