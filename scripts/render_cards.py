@@ -51,35 +51,35 @@ W = 830  # GitHub's README column; cards are drawn 1:1 at this width
 
 PROFILE = dict(
     login="lonerry",
-    name="Ева Валлисту",
-    role="ML-инженер на Python",
-    tagline="ML-инженер на Python. Строю RAG/LLM-сервисы, NLP-пайплайны и API на FastAPI.",
-    status="Открыта к предложениям",
+    name="Eva Vallistu",
+    role="ML Engineer · Python",
+    tagline="ML Engineer · Python. Building RAG/LLM agents, NLP pipelines, and FastAPI services.",
+    status="Open to opportunities",
     chips=["Python", "PyTorch", "Transformers", "RAG & LLM", "NLP", "FastAPI", "PostgreSQL", "Docker"],
 )
 
 # Three tiles; the links themselves live in README.md.
 TILES = [
-    dict(id="case", icon="doc", label="портфолио", title="Кейс Rutrip",
-         sub="Требования и архитектура"),
-    dict(id="telegram", icon="send", label="связь", title="Telegram", sub="@lonerry"),
-    dict(id="repos", icon="branch", label="код", title="Репозитории",
-         sub="Весь код на GitHub"),  # title becomes "<n> репозиториев" when the data has it
+    dict(id="case", icon="doc", label="portfolio", title="Rutrip Case",
+         sub="Specs & architecture"),
+    dict(id="telegram", icon="send", label="contact", title="Telegram", sub="@lonerry"),
+    dict(id="repos", icon="branch", label="code", title="Repositories",
+         sub="All code on GitHub"),  # title becomes "<n> repositories" when the data has it
 ]
 
 # One card per entry. `blurb` wins over the GitHub description; the rest comes from data.
 FEATURED = [
     dict(name="q-leap",
-         blurb="Бизнес-радар для Альфа-Бизнеса (финалист хакатона): гибридный RAG (BM25 + dense), "
-               "LLM-агент с проверкой источников, ранжирование (LTR) и NLP-пайплайн.",
+         blurb="Business news radar (hackathon finalist): hybrid RAG (BM25 + dense), grounded LLM "
+               "agent with source verification, LTR ranking, and Russian NLP pipeline.",
          tags=["PyTorch", "RAG", "LLM", "LTR", "Natasha", "FastAPI"]),
     dict(name="pii-service",
-         blurb="API находит и маскирует персональные данные (ФИО, паспорт, телефон, карты) "
-               "до обращения к LLM и восстанавливает значения в ответе.",
+         blurb="Reversible PII masking & demasking proxy for LLMs: detects names, IDs, phones, and "
+               "cards with a fail-closed leak guard and Fernet-encrypted Redis store.",
          tags=["FastAPI", "Redis", "Docker", "pytest", "Natasha"]),
     dict(name="task-platform",
-         blurb="Микросервисная система задач: Auth (JWT), Task, Analytics и Notification "
-               "(Telegram), обмен событиями через Kafka, мониторинг в Prometheus и Grafana.",
+         blurb="Microservices task platform: Auth (JWT), Task, Analytics & Notification (Telegram) "
+               "services, Kafka event bus, Prometheus and Grafana monitoring.",
          tags=["FastAPI", "PostgreSQL", "Kafka", "Alembic", "Docker"]),
 ]
 
@@ -92,7 +92,7 @@ DARK = dict(bg="#0f1110", ink="#eceeec", ink2="#a3a9a5", ink3="#727874",
 # Seconds at which each card starts playing, so the page plays top to bottom.
 T = dict(hero=0.0, tiles=0.55, activity=1.15, repos=1.95, graph=2.8)
 
-MONTHS = "янв фев мар апр май июн июл авг сен окт ноя дек".split()
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
 def _font(*names: str) -> Path:
@@ -491,7 +491,7 @@ def card_tile(spec: dict, i: int, n_repos: int | None) -> Card:
     TW, TH, t0 = 270, 112, T["tiles"] + 0.12 * i
     title = spec["title"]
     if spec["id"] == "repos" and n_repos:
-        title = f"{n_repos} {plural(n_repos, ('репозиторий', 'репозитория', 'репозиториев'))}"
+        title = f"{n_repos} {'repository' if n_repos == 1 else 'repositories'}"
     c = Card(f"tile-{spec['id']}", TW, TH, f"{title} - {spec['sub']}", f"{spec['label']}: {title}, {spec['sub']}")
     frame(c, 12)
     c.open("rise", t0)
@@ -518,13 +518,13 @@ def nice_top(v: int) -> int:
 
 def card_activity(st: Stats) -> Card:
     H, pad, t0 = 352, 28, T["activity"]
-    c = Card("activity", W, H, "Вклады по месяцам",
-             f"{st.month_total} вкладов за 12 месяцев; серия {st.streak}, активных дней {st.active}, "
-             f"рекорд за день {st.best_count} ({fmt_date(st.best_day)})")
+    c = Card("activity", W, H, "Monthly contributions",
+             f"{st.month_total} contributions over 12 months; streak {st.streak}, active days {st.active}, "
+             f"best day {st.best_count} ({fmt_date(st.best_day)})")
     frame(c)
     c.rect(pad, 33, 7, 7, "ac", rx=1.5, anim="pop", d=t0)
-    c.text(pad + 17, 41, "активность · 12 месяцев", "m", 12, "i2", anim="fade", d=t0 + 0.05)
-    c.text(W - pad, 41, f"{st.month_total} {plural(st.month_total, ('вклад', 'вклада', 'вкладов'))}",
+    c.text(pad + 17, 41, "activity · 12 months", "m", 12, "i2", anim="fade", d=t0 + 0.05)
+    c.text(W - pad, 41, f"{st.month_total} {'contribution' if st.month_total == 1 else 'contributions'}",
            "m", 12, "i2", anchor="end", anim="fade", d=t0 + 0.1)
     c.path(f"M{pad} 56H{W - pad}", "nf sr", 1, draw=True, d=t0 + 0.05)
 
@@ -555,11 +555,11 @@ def card_activity(st: Stats) -> Card:
     c.path(f"M542 76V{H - 24}", "nf sr", 1, draw=True, d=t0 + 0.2)
     sx = 574
     blocks = [
-        ("серия", str(st.streak), plural(st.streak, ("день", "дня", "дней")),
-         f"рекорд: {st.longest} {plural(st.longest, ('день', 'дня', 'дней'))}"),
-        ("активных дней", str(st.active), f"из {st.window_days}",
-         f"{round(100 * st.active / st.window_days)}% дней за год"),
-        ("самый активный день", str(st.best_count), plural(st.best_count, ("вклад", "вклада", "вкладов")),
+        ("streak", str(st.streak), "day" if st.streak == 1 else "days",
+         f"longest: {st.longest} {'day' if st.longest == 1 else 'days'}"),
+        ("active days", str(st.active), f"of {st.window_days}",
+         f"{round(100 * st.active / st.window_days)}% of the year"),
+        ("most active day", str(st.best_count), "commit" if st.best_count == 1 else "commits",
          fmt_date(st.best_day)),
     ]
     for i, (label, num, unit, sub) in enumerate(blocks):
@@ -590,7 +590,7 @@ def card_repo(spec: dict, repo: dict | None, i: int) -> Card:
     frame(c)
     c.rect(pad, 24, 3, H - 48, "ac", rx=1.5, anim="grow", d=t0)
     x0 = pad + 20
-    c.text(x0, 38, f"проект · {i + 1:02d}", "m", 11, "i3", ls=0.08, anim="fade", d=t0 + 0.1)
+    c.text(x0, 38, f"project · {i + 1:02d}", "m", 11, "i3", ls=0.08, anim="fade", d=t0 + 0.1)
     c.text(x0, 70, name, "d", 24, "ink", ls=-0.025, anim="rise", d=t0 + 0.15)
     ax = x0 + METRICS["d"].width(name, 24, -0.025) + 12
     c.path(f"M{ax:g} 66L{ax + 10:g} 56M{ax + 1:g} 56H{ax + 10:g}V{65:g}", "nf sa", 1.7, cap="round",
@@ -603,7 +603,7 @@ def card_repo(spec: dict, repo: dict | None, i: int) -> Card:
     # right-aligned meta: updated, forks, stars, language
     items: list[tuple[str, str, str]] = []  # (kind, text, extra)
     if repo and repo.get("pushedAt"):
-        items.append(("txt", f"обновлён {fmt_date(dt.date.fromisoformat(repo['pushedAt'][:10]))}", ""))
+        items.append(("txt", f"updated {fmt_date(dt.date.fromisoformat(repo['pushedAt'][:10]))}", ""))
     if repo:
         items.append(("fork", str(repo.get("forks", 0)), ""))
         items.append(("star", str(repo.get("stars", 0)), ""))
@@ -642,16 +642,16 @@ def card_graph(st: Stats) -> Card:
     cell = stride - gap
     gy = 98
     H = round(gy + 7 * stride + 54)
-    c = Card("graph", W, H, "Календарь вкладов",
-             f"{st.total} вкладов за год, {st.active} активных дней")
+    c = Card("graph", W, H, "Contribution calendar",
+             f"{st.total} contributions over the last year, {st.active} active days")
     frame(c)
     c.rect(pad, 33, 7, 7, "ac", rx=1.5, anim="pop", d=t0)
-    c.text(pad + 17, 41, "календарь · 365 дней", "m", 12, "i2", anim="fade", d=t0 + 0.05)
-    c.text(W - pad, 41, f"{st.total} {plural(st.total, ('вклад', 'вклада', 'вкладов'))} · "
-                        f"{st.active} {plural(st.active, ('активный день', 'активных дня', 'активных дней'))}",
+    c.text(pad + 17, 41, "calendar · 365 days", "m", 12, "i2", anim="fade", d=t0 + 0.05)
+    c.text(W - pad, 41, f"{st.total} {'contribution' if st.total == 1 else 'contributions'} · "
+                        f"{st.active} active {'day' if st.active == 1 else 'days'}",
            "m", 12, "i2", anchor="end", anim="fade", d=t0 + 0.1)
     c.path(f"M{pad} 56H{W - pad}", "nf sr", 1, draw=True, d=t0 + 0.05)
-    for row, lab in ((1, "Пн"), (3, "Ср"), (5, "Пт")):
+    for row, lab in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         c.text(pad, gy + row * stride + cell / 2 + 3.5, lab, "m", 10, "i3", anim="fade", d=t0 + 0.2)
     # month labels where the month changes
     last_lab_col = -9
@@ -686,13 +686,13 @@ def card_graph(st: Stats) -> Card:
     ly = H - 30
     lx = W - pad
     c.open("fade", t0 + 1.0)
-    c.text(lx, ly + 9, "больше", "m", 10.5, "i3", anchor="end")
-    lx -= METRICS["m"].width("больше", 10.5) + 8
+    c.text(lx, ly + 9, "more", "m", 10.5, "i3", anchor="end")
+    lx -= METRICS["m"].width("more", 10.5) + 8
     for lvl in (4, 3, 2, 1, 0):
         lx -= cell
         c.rect(lx, ly, cell, cell, f"l{lvl}", rx=2.2)
         lx -= 4
-    c.text(lx - 4, ly + 9, "меньше", "m", 10.5, "i3", anchor="end")
+    c.text(lx - 4, ly + 9, "less", "m", 10.5, "i3", anchor="end")
     c.close()
     return c
 
