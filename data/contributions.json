@@ -1,17 +1,9 @@
 {
   "login": "lonerry",
-  "from": "2025-12-02",
-  "to": "2026-12-01",
-  "total": 591,
+  "from": "2025-12-04",
+  "to": "2026-12-03",
+  "total": 590,
   "days": [
-    {
-      "date": "2025-12-02",
-      "count": 0
-    },
-    {
-      "date": "2025-12-03",
-      "count": 1
-    },
     {
       "date": "2025-12-04",
       "count": 3
@@ -1463,6 +1455,14 @@
     {
       "date": "2026-12-01",
       "count": 8
+    },
+    {
+      "date": "2026-12-02",
+      "count": 0
+    },
+    {
+      "date": "2026-12-03",
+      "count": 0
     }
   ],
   "profile": {
@@ -1475,7 +1475,7 @@
       "url": "https://github.com/lonerry/lonerry",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-01T17:14:50Z",
+      "pushedAt": "2026-12-01T22:51:58Z",
       "language": "Python",
       "languageColor": "#3572A5"
     },
